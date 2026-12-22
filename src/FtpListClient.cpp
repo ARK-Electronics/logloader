@@ -184,8 +184,10 @@ void FtpListClient::parse_entries(const PayloadHeader& reply, std::vector<Entry>
 		const std::string body(raw + 1, length - 1);
 
 		if (raw[0] == 'D') {
+			// "D<name>", plus "\t<size>\t<mtime>" from ListDirectoryWithTime on
+			// PX4 v1.18 and later
 			Entry entry;
-			entry.name = body;
+			entry.name = body.substr(0, body.find('\t'));
 			entry.is_directory = true;
 			entries.push_back(entry);
 
